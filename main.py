@@ -66,15 +66,14 @@ async def regular_search(
                 }
             ]
 
-        index_name = (
-            INDEX_NAME_DEFAULT if tokenizer == "Standard" else INDEX_NAME_N_GRAM
-        )
+        index_name = INDEX_NAME_EMBEDDING
         response = es.search(
             index=index_name,
             body={
                 "query": query,
                 "from": skip,
                 "size": limit,
+                "_source": {"excludes": ["embedding"]},
             },
             filter_path=[
                 "hits.hits._source",
