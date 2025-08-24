@@ -2,3 +2,5 @@ elasticsearch
 fastapi
 tqdm
 python-dotenv
+sentence-transformers
+torch
