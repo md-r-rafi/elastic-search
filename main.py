@@ -151,6 +151,7 @@ async def semantic_search(
                 "query": query,
                 "from": skip,
                 "size": limit,
+                "_source": {"excludes": ["embedding"]},
             },
             filter_path=[
                 "hits.hits._source",
