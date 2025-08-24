@@ -21,6 +21,15 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 model = SentenceTransformer("all-MiniLM-L6-v2").to(device)
 
 
+@app.get("/health")
+async def health_check():
+    try:
+        es = get_es_client()
+        return JSONResponse(content=dict(es.info()))
+    except ConnectionError as e:
+        return JSONResponse(content={"status": "error", "details": str(e)}, status_code=503)
+
+
 @app.get("/api/v1/regular_search/", response_model=None)
 async def regular_search(
     search_query: str,
